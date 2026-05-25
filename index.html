@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secret Surprise 💖</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#ff758c,#ff7eb3);
+      overflow:hidden;
+    }
+
+    .container{
+      background:white;
+      width:350px;
+      padding:30px;
+      border-radius:20px;
+      text-align:center;
+      box-shadow:0 10px 30px rgba(0,0,0,0.2);
+      animation:pop 0.5s ease;
+      z-index:2;
+    }
+
+    @keyframes pop{
+      from{
+        transform:scale(0.7);
+        opacity:0;
+      }
+      to{
+        transform:scale(1);
+        opacity:1;
+      }
+    }
+
+    h1{
+      color:#ff3f6c;
+      margin-bottom:15px;
+    }
+
+    p{
+      color:#555;
+      margin-bottom:15px;
+    }
+
+    input{
+      width:100%;
+      padding:12px;
+      margin:10px 0;
+      border-radius:10px;
+      border:1px solid #ccc;
+      outline:none;
+      font-size:16px;
+    }
+
+    button{
+      width:100%;
+      padding:12px;
+      border:none;
+      border-radius:10px;
+      background:#ff3f6c;
+      color:white;
+      font-size:16px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    button:hover{
+      background:#e62e5c;
+      transform:scale(1.03);
+    }
+
+    .hidden{
+      display:none;
+    }
+
+    .bio{
+      text-align:left;
+      line-height:1.8;
+      margin-top:15px;
+      color:#444;
+    }
+
+    .heart{
+      position:absolute;
+      color:white;
+      animation:float 5s linear infinite;
+      font-size:20px;
+    }
+
+    @keyframes float{
+      from{
+        transform:translateY(100vh);
+        opacity:1;
+      }
+      to{
+        transform:translateY(-10vh);
+        opacity:0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container" id="loginBox">
+  <h1>🔒 Secret Entry</h1>
+  <p>Enter Password 💖</p>
+
+  <input type="password" id="password" placeholder="Enter Password">
+
+  <button onclick="checkPassword()">Open Surprise</button>
+</div>
+
+<div class="container hidden" id="dobBox">
+  <h1>✨ Welcome Danish ✨</h1>
+  <p>Enter Date Of Birth</p>
+
+  <input type="text" id="dob" placeholder="13082005">
+
+  <button onclick="checkDOB()">Continue</button>
+</div>
+
+<div class="container hidden" id="bioBox">
+  <h1>💖 Danish 💖</h1>
+
+  <div class="bio">
+    <p><b>Name:</b> Danish</p>
+    <p><b>DOB:</b> 13/08/2005</p>
+
+    <p>
+      Tum bahut special ho ✨<br><br>
+
+      Tumhari smile kisi bhi din ko beautiful bana deti hai 😊❤️<br><br>
+
+      Tumhari baatein dil ko sukoon deti hain 💫<br><br>
+
+      Life me hamesha aise hi haste rehna 🌸<br><br>
+
+      Because you deserve all happiness in the world 🌍💖
+    </p>
+  </div>
+</div>
+
+<script>
+
+const correctPassword = "1303";
+const correctDOB = "13082005";
+
+function checkPassword(){
+
+  let pass = document.getElementById("password").value;
+
+  if(pass === correctPassword){
+
+    document.getElementById("loginBox").classList.add("hidden");
+
+    document.getElementById("dobBox").classList.remove("hidden");
+
+  }else{
+    alert("Wrong Password 😢");
+  }
+}
+
+function checkDOB(){
+
+  let dob = document.getElementById("dob").value;
+
+  if(dob === correctDOB){
+
+    document.getElementById("dobBox").classList.add("hidden");
+
+    document.getElementById("bioBox").classList.remove("hidden");
+
+  }else{
+    alert("Wrong DOB 😢");
+  }
+}
+
+function createHeart(){
+
+  const heart = document.createElement("div");
+
+  heart.classList.add("heart");
+
+  heart.innerHTML = "❤";
+
+  heart.style.left = Math.random()*100 + "vw";
+
+  heart.style.animationDuration = Math.random()*3 + 2 + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(()=>{
+    heart.remove();
+  },5000);
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
